@@ -1,0 +1,279 @@
+/* ==========================================================================
+   DESIGN SYSTEM / UI KIT - SISTEMA DE CONTROL DE RESCATE Y ADOPCIÓN
+   Autor: María José Balcázar Loor
+   ========================================================================== */
+
+/* 1. Variables corporativas (:root) y tipografía base */
+:root {
+    --color-primario: #1e6091;
+    --color-primario-oscuro: #14456b;
+    --color-secundario: #52796f;
+    --color-secundario-oscuro: #354f52;
+    --color-exito: #2d6a4f;
+    --color-exito-fondo: #d8f3dc;
+    --color-error: #c1121f;
+    --color-error-oscuro: #9b0e18;
+    --color-error-fondo: #ffe5ec;
+    --color-advertencia: #d97706;
+    --color-advertencia-fondo: #fef3c7;
+    --color-fondo: #f4f7f6;
+    --color-superficie: #ffffff;
+    --color-texto: #1f2937;
+    --color-texto-suave: #4b5563;
+    --color-borde: #cbd5e1;
+    --fuente-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --radio-borde: 8px;
+    --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Regla general box-sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-base);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Contenedor principal adaptable */
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Encabezado y navegación */
+.header-principal {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: var(--radio-borde);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-lista {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-lista a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.nav-lista a:hover,
+.nav-lista a:focus {
+    background-color: var(--color-primario-oscuro);
+    outline: 2px solid #ffffff;
+}
+
+.seccion-ui {
+    background-color: var(--color-superficie);
+    padding: 24px;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-card);
+    margin-bottom: 24px;
+}
+
+.seccion-ui h2 {
+    color: var(--color-primario);
+    border-bottom: 2px solid var(--color-fondo);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.descripcion-seccion {
+    color: var(--color-texto-suave);
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   2. COMPONENTES: BOTONES (Primario, Secundario, Peligro + :hover / :focus)
+   ========================================================================== */
+.grupo-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn:focus {
+    outline: 3px solid rgba(30, 96, 145, 0.45);
+    outline-offset: 2px;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: var(--color-primario-oscuro);
+    transform: translateY(-1px);
+}
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    color: #ffffff;
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-secundario-oscuro);
+    transform: translateY(-1px);
+}
+
+.btn-peligro {
+    background-color: var(--color-error);
+    color: #ffffff;
+}
+
+.btn-peligro:hover {
+    background-color: var(--color-error-oscuro);
+    transform: translateY(-1px);
+}
+
+.btn-peligro:focus {
+    outline: 3px solid rgba(193, 18, 31, 0.45);
+}
+
+/* ==========================================================================
+   3. COMPONENTES: FORMULARIOS (Input y Select con estados de foco)
+   ========================================================================== */
+.form-grupo {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--color-texto);
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(30, 96, 145, 0.2);
+    outline: none;
+}
+
+/* ==========================================================================
+   4. COMPONENTES: TARJETAS (Cards con sombras y bordes redondeados)
+   ========================================================================== */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-titulo {
+    font-size: 1.15rem;
+    color: var(--color-primario);
+}
+
+/* ==========================================================================
+   5. COMPONENTES: ALERTAS / BADGES (Urgencia Alta, Media, Baja y Estado)
+   ========================================================================== */
+.grupo-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-alta {
+    background-color: var(--color-error-fondo);
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+.badge-media {
+    background-color: var(--color-advertencia-fondo);
+    color: var(--color-advertencia);
+    border: 1px solid var(--color-advertencia);
+}
+
+.badge-baja {
+    background-color: var(--color-exito-fondo);
+    color: var(--color-exito);
+    border: 1px solid var(--color-exito);
+}
+
+/* Footer */
+.footer-principal {
+    text-align: center;
+    padding: 16px;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}
