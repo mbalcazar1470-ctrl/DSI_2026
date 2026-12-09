@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UI Kit - Sistema de Control de Rescate y Adopción</title>
+    <title>Inicio | Sistema de Control de Rescate y Adopción</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="contenedor">
         <header class="header-principal">
             <div class="header-info">
-                <img src="assets/img/logo-refugio.png" alt="Logotipo del Refugio de Rescate Animal" width="60" height="60">
+                <img src="assets/img/logo-refugio.png" alt="Logotipo del Refugio de Rescate Animal" width="65" height="65">
                 <div>
-                    <h1>UI Kit - Control de Rescate y Adopción</h1>
-                    <p>Librería de Componentes Visuales Reutilizables (CSS3 Puro)</p>
+                    <h1>Sistema de Control de Rescate y Adopción</h1>
+                    <p>Plataforma de gestión integral para el bienestar y protección animal</p>
                 </div>
             </div>
             <nav aria-label="Menú principal">
                 <ul class="nav-lista">
-                    <li><a href="index.html">UI Kit (Inicio)</a></li>
+                    <li><a href="index.html" class="activo">Inicio (Dashboard)</a></li>
                     <li><a href="reportar.html">Reportar Rescate</a></li>
                     <li><a href="rescates.html">Casos Registrados</a></li>
                 </ul>
@@ -26,90 +26,51 @@
         </header>
 
         <main>
-            <!-- Sección 1: Botones -->
             <section class="seccion-ui">
-                <h2>1. Componentes de Botones (.btn)</h2>
-                <p class="descripcion-seccion">Incluye variantes semánticas y estados interactivos <code>:hover</code> y <code>:focus</code>.</p>
+                <h2>Bienvenido al Panel de Control del Refugio</h2>
+                <p class="descripcion-seccion">Este sistema permite registrar, monitorear y gestionar de manera adaptable el estado clínico y de adopción de animales rescatados en situación de vulnerabilidad.</p>
                 <div class="grupo-botones">
-                    <button type="button" class="btn btn-primario">Botón Primario (Registrar)</button>
-                    <button type="button" class="btn btn-secundario">Botón Secundario (Consultar)</button>
-                    <button type="button" class="btn btn-peligro">Botón de Peligro (Eliminar)</button>
+                    <a href="reportar.html" class="btn btn-primario">Registrar Nuevo Rescate</a>
+                    <a href="rescates.html" class="btn btn-secundario">Ver Casos Activos</a>
                 </div>
             </section>
 
-            <!-- Sección 2: Alertas / Badges -->
             <section class="seccion-ui">
-                <h2>2. Alertas y Etiquetas de Urgencia (.badge)</h2>
-                <p class="descripcion-seccion">Indicadores visuales para clasificar el nivel de emergencia médica o estado.</p>
-                <div class="grupo-badges">
-                    <span class="badge badge-alta">Urgencia Alta</span>
-                    <span class="badge badge-media">Urgencia Media</span>
-                    <span class="badge badge-baja">Urgencia Baja / Adoptable</span>
-                </div>
-            </section>
-
-            <!-- Sección 3: Formularios -->
-            <section class="seccion-ui">
-                <h2>3. Componentes de Formulario (.form-control)</h2>
-                <p class="descripcion-seccion">Campos de texto y listas desplegables con bordes y efecto visual al enfocar (<code>:focus</code>).</p>
-                <form action="#" method="get">
-                    <div class="form-grupo">
-                        <label for="nombre-animal" class="form-label">Nombre provisional o título del rescate:</label>
-                        <input type="text" id="nombre-animal" class="form-control" placeholder="Ej. Cachorro mestizo encontrado en el parque">
-                    </div>
-                    <div class="form-grupo">
-                        <label for="especie-select" class="form-label">Categoría de especie:</label>
-                        <select id="especie-select" class="form-control">
-                            <option value="">-- Seleccione una especie --</option>
-                            <option value="perros">Perros</option>
-                            <option value="gatos">Gatos</option>
-                            <option value="fauna">Fauna Silvestre</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primario">Guardar Registro</button>
-                </form>
-            </section>
-
-            <!-- Sección 4: Tarjetas (Cards) -->
-            <section class="seccion-ui">
-                <h2>4. Tarjetas de Información Animal (.card)</h2>
-                <p class="descripcion-seccion">Contenedores con bordes redondeados y sombra (<code>box-shadow</code>) para fichas de rescate.</p>
+                <h2>Resumen Estadístico Actual</h2>
                 <div class="grid-cards">
                     <article class="card">
                         <div class="card-header">
-                            <h3 class="card-titulo">RES-001: Max</h3>
+                            <h3 class="card-titulo">Bajo Resguardo</h3>
+                            <span class="badge badge-media">Activos</span>
+                        </div>
+                        <p class="numero-estadistica">24 animales</p>
+                        <p>Recibiendo atención veterinaria y cuidados temporales en el refugio.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h3 class="card-titulo">Casos Críticos</h3>
                             <span class="badge badge-alta">Urgencia Alta</span>
                         </div>
-                        <p><strong>Especie:</strong> Perro mestizo</p>
-                        <p><strong>Diagnóstico:</strong> Fractura en extremidad posterior derecha y deshidratación severa.</p>
-                        <button type="button" class="btn btn-primario">Ver Expediente</button>
+                        <p class="numero-estadistica">5 reportes</p>
+                        <p>Clasificados con prioridad médica alta en el área de recuperación.</p>
                     </article>
 
                     <article class="card">
                         <div class="card-header">
-                            <h3 class="card-titulo">RES-002: Luna</h3>
-                            <span class="badge badge-media">Urgencia Media</span>
+                            <h3 class="card-titulo">Adopciones del Mes</h3>
+                            <span class="badge badge-baja">Completadas</span>
                         </div>
-                        <p><strong>Especie:</strong> Felino juvenil</p>
-                        <p><strong>Diagnóstico:</strong> Cuadro leve de conjuntivitis y bajo peso corporal en observación.</p>
-                        <button type="button" class="btn btn-secundario">Actualizar Estado</button>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-header">
-                            <h3 class="card-titulo">RES-003: Zarigüeya</h3>
-                            <span class="badge badge-baja">Urgencia Baja</span>
-                        </div>
-                        <p><strong>Especie:</strong> Fauna Silvestre</p>
-                        <p><strong>Diagnóstico:</strong> Ejemplar sano hallado desorientado, listo para reubicación segura.</p>
-                        <button type="button" class="btn btn-secundario">Registrar Liberación</button>
+                        <p class="numero-estadistica">12 adopciones</p>
+                        <p>Familias verificadas y adopciones responsables concretadas con éxito.</p>
                     </article>
                 </div>
             </section>
         </main>
 
         <footer class="footer-principal">
-            <p>&copy; 2026 Sistema de Control de Rescate y Adopción — Librería UI Kit CSS3.</p>
+            <p>&copy; 2026 Sistema de Control de Rescate y Adopción. Todos los derechos reservados.</p>
+            <p>Contacto institucional: <a href="mailto:contacto@rescateanimal.org">contacto@rescateanimal.org</a></p>
         </footer>
     </div>
 </body>

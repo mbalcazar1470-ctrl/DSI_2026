@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DESIGN SYSTEM / UI KIT - SISTEMA DE CONTROL DE RESCATE Y ADOPCIÓN
+   DESIGN SYSTEM & RESPONSIVE LAYOUT - SISTEMA DE CONTROL DE RESCATE Y ADOPCIÓN
    Autor: María José Balcázar Loor
+   Actividad #6: Diseño Adaptable (Flexbox, CSS Grid y Media Queries)
    ========================================================================== */
 
-/* 1. Variables corporativas (:root) y tipografía base */
 :root {
     --color-primario: #1e6091;
     --color-primario-oscuro: #14456b;
@@ -26,7 +26,6 @@
     --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Regla general box-sizing */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -41,13 +40,15 @@ body {
     padding: 20px;
 }
 
-/* Contenedor principal adaptable */
 .contenedor {
     max-width: 1100px;
     margin: 0 auto;
+    width: 100%;
 }
 
-/* Encabezado y navegación */
+/* ==========================================================================
+   1. HEADER Y NAVEGACIÓN FLEXIBLE (FLEXBOX)
+   ========================================================================== */
 .header-principal {
     background-color: var(--color-primario);
     color: #ffffff;
@@ -58,7 +59,7 @@ body {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 16px;
 }
 
 .header-info {
@@ -70,25 +71,28 @@ body {
 .nav-lista {
     list-style: none;
     display: flex;
-    gap: 15px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
 .nav-lista a {
+    display: inline-block;
     color: #ffffff;
     text-decoration: none;
     font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 5px;
+    padding: 8px 14px;
+    border-radius: 6px;
     transition: background-color 0.2s ease;
 }
 
 .nav-lista a:hover,
-.nav-lista a:focus {
+.nav-lista a:focus,
+.nav-lista a.activo {
     background-color: var(--color-primario-oscuro);
     outline: 2px solid #ffffff;
 }
 
+/* Secciones y contenedores */
 .seccion-ui {
     background-color: var(--color-superficie);
     padding: 24px;
@@ -106,16 +110,17 @@ body {
 
 .descripcion-seccion {
     color: var(--color-texto-suave);
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 /* ==========================================================================
-   2. COMPONENTES: BOTONES (Primario, Secundario, Peligro + :hover / :focus)
+   2. BOTONES (.btn)
    ========================================================================== */
 .grupo-botones {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    margin-top: 10px;
 }
 
 .btn {
@@ -124,10 +129,12 @@ body {
     font-size: 1rem;
     font-weight: 600;
     font-family: inherit;
+    text-align: center;
+    text-decoration: none;
     border: none;
     border-radius: var(--radio-borde);
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn:focus {
@@ -165,13 +172,22 @@ body {
     transform: translateY(-1px);
 }
 
-.btn-peligro:focus {
-    outline: 3px solid rgba(193, 18, 31, 0.45);
+/* ==========================================================================
+   3. FORMULARIOS ADAPTABLES (.form-control)
+   ========================================================================== */
+.fieldset-ui {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 18px;
+    margin-bottom: 18px;
 }
 
-/* ==========================================================================
-   3. COMPONENTES: FORMULARIOS (Input y Select con estados de foco)
-   ========================================================================== */
+.fieldset-ui legend {
+    font-weight: 700;
+    color: var(--color-primario);
+    padding: 0 8px;
+}
+
 .form-grupo {
     margin-bottom: 16px;
 }
@@ -184,6 +200,7 @@ body {
 
 .form-control {
     width: 100%;
+    max-width: 100%;
     padding: 10px 14px;
     font-size: 1rem;
     font-family: inherit;
@@ -200,12 +217,24 @@ body {
     outline: none;
 }
 
+.opcion-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.opcion-radio input[type="radio"] {
+    margin-top: 5px;
+}
+
 /* ==========================================================================
-   4. COMPONENTES: TARJETAS (Cards con sombras y bordes redondeados)
+   4. TARJETAS (CARDS CON CSS GRID)
    ========================================================================== */
 .grid-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
 }
 
@@ -233,23 +262,24 @@ body {
     color: var(--color-primario);
 }
 
-/* ==========================================================================
-   5. COMPONENTES: ALERTAS / BADGES (Urgencia Alta, Media, Baja y Estado)
-   ========================================================================== */
-.grupo-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+.numero-estadistica {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primario);
 }
 
+/* ==========================================================================
+   5. ALERTAS / BADGES
+   ========================================================================== */
 .badge {
     display: inline-block;
     padding: 4px 12px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
     border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .badge-alta {
@@ -270,10 +300,156 @@ body {
     border: 1px solid var(--color-exito);
 }
 
+/* ==========================================================================
+   6. TABLA RESPONSIVA SIN DESBORDAMIENTO
+   ========================================================================== */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radio-borde);
+    border: 1px solid var(--color-borde);
+}
+
+.tabla-rescates {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background-color: var(--color-superficie);
+}
+
+.tabla-rescates caption {
+    padding: 12px;
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    background-color: #f8fafc;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-rescates th,
+.tabla-rescates td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-rescates thead th {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.tabla-rescates tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
 /* Footer */
 .footer-principal {
     text-align: center;
     padding: 16px;
     color: var(--color-texto-suave);
     font-size: 0.9rem;
+}
+
+.footer-principal a {
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   7. MEDIA QUERIES - DISEÑO ADAPTABLE (TABLET Y MÓVIL)
+   ========================================================================== */
+
+/* Breakpoint Tablet (hasta 992px) */
+@media (max-width: 992px) {
+    .header-principal {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Breakpoint Móvil (< 768px - Requisito obligatorio de la guía) */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .header-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Menú de navegación adaptado verticalmente al 100% */
+    .header-principal nav,
+    .nav-lista {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-lista a {
+        width: 100%;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Tarjetas en una sola columna fluida */
+    .grid-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Formularios y botones al 100% del ancho */
+    .seccion-ui {
+        padding: 16px;
+    }
+
+    .grupo-botones {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    /* Tabla adaptada en bloques verticales para evitar scroll horizontal */
+    .tabla-contenedor {
+        border: none;
+    }
+
+    .tabla-rescates thead {
+        display: none;
+    }
+
+    .tabla-rescates,
+    .tabla-rescates tbody,
+    .tabla-rescates tr,
+    .tabla-rescates td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-rescates tr {
+        margin-bottom: 16px;
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio-borde);
+        padding: 10px;
+        background-color: var(--color-superficie);
+        box-shadow: var(--sombra-card);
+    }
+    .tabla-rescates td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 6px;
+        text-align: right;
+    }
+    .tabla-rescates td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--color-primario);
+        text-align: left;
+    }
 }
